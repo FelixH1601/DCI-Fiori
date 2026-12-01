@@ -1,0 +1,319 @@
+<mvc:View
+    controllerName="lesson4assignment.controller.View1"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <VBox
+                id="inventoryContent"
+                class="sapUiResponsiveMargin"
+            >
+                <Panel
+                    id="overviewPanel"
+                    headerText="Supplier overview"
+                    class="sapUiSmallMarginTop"
+                >
+                    <HBox
+                        id="overviewRow"
+                        wrap="Wrap"
+                        class="sapUiSmallMargin"
+                    >
+                        <ObjectStatus
+                            id="supplierCountStatus"
+                            title="Suppliers"
+                            text="{ui>/totalSuppliers}"
+                            state="Information"
+                            class="sapUiMediumMarginEnd"
+                        />
+                        <ObjectStatus
+                            id="reviewCountStatus"
+                            title="Needs review"
+                            text="{ui>/reviewCount}"
+                            state="{= ${ui>/reviewCount} > 0 ? 'Warning' : 'Success' }"
+                            class="sapUiMediumMarginEnd"
+                        />
+                        <Text
+                            id="supplierNoticeText"
+                            text="{ui>/notice}"
+                            wrapping="true"
+                        />
+                    </HBox>
+                </Panel>
+
+                <Panel
+                    id="suppliersPanel"
+                    headerText="Suppliers — select a row to edit"
+                    class="sapUiSmallMarginTop"
+                >
+                    <Table
+                        id="suppliersTable"
+                        items="{/suppliers}"
+                        noDataText="No suppliers available"
+                    >
+                        <columns>
+                            <Column id="supplierColumn">
+                                <Text
+                                    id="supplierHeader"
+                                    text="Supplier"
+                                />
+                            </Column>
+                            <Column id="countryColumn">
+                                <Text
+                                    id="countryHeader"
+                                    text="Country"
+                                />
+                            </Column>
+                            <Column id="leadTimeColumn">
+                                <Text
+                                    id="leadTimeHeader"
+                                    text="Lead Time (Days)"
+                                />
+                            </Column>
+                            <Column id="qualityScoreColumn">
+                                <Text
+                                    id="qualityScoreHeader"
+                                    text="Quality Score"
+                                />
+                            </Column>
+                            <Column id="activeColumn">
+                                <Text
+                                    id="activeHeader"
+                                    text="Active"
+                                />
+                            </Column>
+                            <Column id="reviewColumn">
+                                <Text
+                                    id="reviewHeader"
+                                    text="Review Status"
+                                />
+                            </Column>
+                            <Column id="deleteColumn">
+                                <Text
+                                    id="deleteHeader"
+                                    text="Action"
+                                />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem
+                                id="supplierRow"
+                                type="Active"
+                                press=".onSelectSupplier"
+                            >
+                                <cells>
+                                    <VBox
+                                        id="supplierInfoBox"
+                                        class="sapUiNoContentPadding"
+                                    >
+                                        <Text
+                                            id="supplierName"
+                                            text="{name}"
+                                        />
+                                        <Text
+                                            id="supplierId"
+                                            text="{supplierId}"
+                                        />
+                                    </VBox>
+                                    <Text
+                                        id="country"
+                                        text="{country}"
+                                    />
+                                    <Text
+                                        id="leadTimeDays"
+                                        text="{leadTimeDays}"
+                                    />
+                                    <Text
+                                        id="qualityScore"
+                                        text="{qualityScore}"
+                                    />
+                                    <Text
+                                        id="activeText"
+                                        text="{active}"
+                                    />
+                                    <ObjectStatus
+                                        id="reviewStatus"
+                                        text="{
+                                            parts: [
+                                                'qualityScore',
+                                                'leadTimeDays',
+                                                'active'
+                                            ],
+                                            formatter: '.formatReviewText'
+                                        }"
+                                        state="{
+                                            parts: [
+                                                'qualityScore',
+                                                'leadTimeDays',
+                                                'active'
+                                            ],
+                                            formatter: '.formatReviewState'
+                                        }"
+                                    />
+                                    <Button
+                                        id="deleteSupplierButton"
+                                        icon="sap-icon://delete"
+                                        text="Delete"
+                                        type="Reject"
+                                        press=".onDeleteSupplier"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <Panel
+                    id="editorPanel"
+                    headerText="{ui>/formHeading}"
+                    class="sapUiSmallMarginTop"
+                >
+                    <form:SimpleForm
+                        id="editorForm"
+                        editable="true"
+                        layout="ResponsiveLayout"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        emptySpanXL="4"
+                        emptySpanL="4"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                    >
+                        <Label
+                            id="supplierIdLabel"
+                            text="Supplier ID"
+                            labelFor="supplierIdInput"
+                            required="true"
+                        />
+                        <Input
+                            id="supplierIdInput"
+                            value="{ui>/draft/supplierId}"
+                            editable="{= !${ui>/editingSupplierId} }"
+                            placeholder="SUP-105"
+                            valueState="{ui>/validation/supplierIdState}"
+                            valueStateText="{ui>/validation/supplierIdText}"
+                        />
+
+                        <Label
+                            id="supplierNameLabel"
+                            text="Company Name"
+                            labelFor="supplierNameInput"
+                            required="true"
+                        />
+                        <Input
+                            id="supplierNameInput"
+                            value="{ui>/draft/name}"
+                            valueState="{ui>/validation/nameState}"
+                            valueStateText="{ui>/validation/nameText}"
+                        />
+
+                        <Label
+                            id="countryLabel"
+                            text="Country"
+                            labelFor="countrySelect"
+                            required="true"
+                        />
+                        <Select
+                            id="countrySelect"
+                            selectedKey="{ui>/draft/country}"
+                            valueState="{ui>/validation/countryState}"
+                            valueStateText="{ui>/validation/countryText}"
+                        >
+                            <items>
+                                <core:Item
+                                    id="countryPt"
+                                    key="PT"
+                                    text="PT"
+                                />
+                                <core:Item
+                                    id="countryDe"
+                                    key="DE"
+                                    text="DE"
+                                />
+                                <core:Item
+                                    id="countryEs"
+                                    key="ES"
+                                    text="ES"
+                                />
+                                <core:Item
+                                    id="countryFr"
+                                    key="FR"
+                                    text="FR"
+                                />
+                            </items>
+                        </Select>
+
+                        <Label
+                            id="leadTimeLabel"
+                            text="Lead Time (Days)"
+                            labelFor="leadTimeInput"
+                            required="true"
+                        />
+                        <Input
+                            id="leadTimeInput"
+                            value="{ui>/draft/leadTimeDays}"
+                            type="Number"
+                            valueState="{ui>/validation/leadTimeDaysState}"
+                            valueStateText="{ui>/validation/leadTimeDaysText}"
+                        />
+
+                        <Label
+                            id="qualityScoreLabel"
+                            text="Quality Score"
+                            labelFor="qualityScoreInput"
+                            required="true"
+                        />
+                        <Input
+                            id="qualityScoreInput"
+                            value="{ui>/draft/qualityScore}"
+                            type="Number"
+                            valueState="{ui>/validation/qualityScoreState}"
+                            valueStateText="{ui>/validation/qualityScoreText}"
+                        />
+
+                        <Label
+                            id="activeLabel"
+                            text="Active"
+                            labelFor="activeCheckBox"
+                        />
+                        <CheckBox
+                            id="activeCheckBox"
+                            selected="{ui>/draft/active}"
+                        />
+
+                        <Label
+                            id="actionsLabel"
+                            text=""
+                        />
+                        <HBox id="editorActions">
+                            <Button
+                                id="saveSupplierButton"
+                                text="Save"
+                                type="Emphasized"
+                                press=".onSaveSupplier"
+                                class="sapUiSmallMarginEnd"
+                            />
+                            <Button
+                                id="cancelSupplierButton"
+                                text="Cancel / New"
+                                press=".onCancelSupplier"
+                            />
+                        </HBox>
+                    </form:SimpleForm>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

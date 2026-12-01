@@ -1,0 +1,8 @@
+{
+  "suppliers": [
+    { "supplierId": "SUP-101", "name": "Atlantic Industrial", "country": "PT", "leadTimeDays": 7, "qualityScore": 4, "active": true },
+    { "supplierId": "SUP-102", "name": "Northern Components", "country": "DE", "leadTimeDays": 19, "qualityScore": 5, "active": true },
+    { "supplierId": "SUP-103", "name": "Rapid Office Goods", "country": "ES", "leadTimeDays": 5, "qualityScore": 2, "active": true },
+    { "supplierId": "SUP-104", "name": "Legacy Facilities", "country": "FR", "leadTimeDays": 11, "qualityScore": 4, "active": false }
+  ]
+}
