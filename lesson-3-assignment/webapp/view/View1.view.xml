@@ -1,0 +1,100 @@
+<mvc:View
+    controllerName="lesson3assignment.controller.View1"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page
+        id="page"
+        title="Employee Profile"
+    >
+        <content>
+            <f:SimpleForm
+                id="employeeForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                width="90%"
+                class="sapUiTinyMargin"
+            >
+                <Label
+                    id="employeeNameLabel"
+                    labelFor="employeeNameInput"
+                    text="Name"
+                    required="true"
+                />
+                <Input
+                    id="employeeNameInput"
+                    placeholder="Enter employee name"
+                />
+                <Label
+                    id="jobTitleLabel"
+                    labelFor="jobTitleInput"
+                    text="Job Title"
+                    required="true"
+                />
+                <Input
+                    id="jobTitleInput"
+                    placeholder="Enter job title"
+                />
+                <Label
+                    id="departmentLabel"
+                    labelFor="departmentSelect"
+                    text="Department"
+                    required="true"
+                />
+                <Select
+                    id="departmentSelect"
+                    selectedKey="IT"
+                >
+                    <items>
+                        <core:Item
+                            id="departmentItemIT"
+                            key="IT"
+                            text="IT"
+                        />
+                        <core:Item
+                            id="departmentItemSales"
+                            key="Sales"
+                            text="Sales"
+                        />
+                        <core:Item
+                            id="departmentItemFinance"
+                            key="Finance"
+                            text="Finance"
+                        />
+                    </items>
+                </Select>
+                <Label
+                    id="checkStatusLabel"
+                    text="Check result"
+                />
+                <ObjectStatus
+                    id="checkStatus"
+                    text="Not checked"
+                    state="Information"
+                />
+            </f:SimpleForm>
+            <HBox
+                id="buttonGroup"
+                width="90%"
+            >
+                <Button
+                    id="checkEmployeeButton"
+                    class="sapUiTinyMargin"
+                    text="Check Employee"
+                    type="Emphasized"
+                    press=".onCheckEmployee"
+                />
+                <Button
+                    id="clearButton"
+                    class="sapUiTinyMargin"
+                    text="Clear"
+                    type="Emphasized"
+                    press=".onClear"
+                />
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>
