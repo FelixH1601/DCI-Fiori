@@ -1,0 +1,15 @@
+<mvc:View
+    controllerName="lesson8firstrouter.controller.Settings"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="pageSettings"
+        title="{i18n>title}"
+    >
+        <Text
+            id="textSettings"
+            text="WELCOME TO THE SETTINGS"
+        />
+    </Page>
+</mvc:View>

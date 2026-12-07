@@ -1,0 +1,16 @@
+<mvc:View
+    controllerName="lesson8firstrouter.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Button
+            id="buttonSettings"
+            text="Settings"
+            press=".onSettings"
+        />
+    </Page>
+</mvc:View>
