@@ -1,0 +1,22 @@
+<mvc:View
+    controllerName="lesson9firstapi.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <VBox id="vbox">
+            <List
+                id="list"
+                items="{/data}"
+            >
+                <StandardListItem
+                    id="title"
+                    title="{name}"
+                />
+            </List>
+        </VBox>
+    </Page>
+</mvc:View>
