@@ -1,0 +1,47 @@
+###Get Metadata
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/$metadata
+
+###Get All Bookings
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings
+
+###Get All Bookings with $top=5
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$top=5
+
+###Get only relevant fields with $select
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$select=bookingNo,passenger,serviceType,provider,amount,status
+
+###Get only Bookings with serviceType=Hotel with $filter
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$filter=serviceType eq 'Hotel'
+
+###Get only Bookings with amount greater than or equal to 200 with $filter
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$filter=amount ge 200
+
+###Get All Bookings with amount descending with $orderby
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$orderby=amount desc
+
+###Get First 5 Bookings with booking number ascending
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$top=5&$orderby=bookingNo asc
+
+###Get Next 5 Bookings with booking number ascending
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$top=5&$skip=5&$orderby=bookingNo asc
+
+###Request the Hotel bookings with $count=true and a visible page size of at most three. Report the @odata.count and value.length from the response
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$filter=serviceType eq 'Hotel'&$count=true&$top=3
+
+###Get Booking with related travel information using $expand and $top=3
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$expand=travel&$top=3
+
+###Get Bookings with serviceType=Hotel with only bookingNo, passenger, serviceType, amount and status orderd by amount descending and at most 4
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$filter=serviceType eq 'Hotel'&$select=bookingNo,passenger,serviceType,amount,status&$orderby=amount desc&$top=4
+
+###Get Bookings with serviceType=Spacecraft
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$filter=serviceType eq 'Spacecraft'
+
+###Get Bookings with invalid $select=name
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$select=name
+
+###Get Bookings with valid $select=passenger
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings?$select=passenger
+
+###Get Booking by uuid=27beb7f8-78c6-49b0-ae7f-0d7bb3374b32
+GET https://fiori-training.codingwithhelder.com/odata/v4/travel/Bookings('27beb7f8-78c6-49b0-ae7f-0d7bb3374b32')
