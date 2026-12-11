@@ -1,0 +1,539 @@
+<mvc:View
+    controllerName="lesson10firstodataservice.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <VBox
+            id="vbox"
+            class="sapUiSmallMarginBeginEnd sapUiSmallMarginTop"
+        >
+            <!-- Such- und Filterbereich -->
+            <Title
+                text="Travel search"
+                level="H3"
+                class="sapUiTinyMarginBottom"
+            />
+
+            <Toolbar class="sapUiTinyMarginBottom">
+                <SearchField
+                    id="destinationSearch"
+                    width="16rem"
+                    placeholder="Destination (press Enter)"
+                    search=".onQueryChange"
+                />
+
+                <Select
+                    id="statusSelect"
+                    change=".onQueryChange"
+                >
+                    <core:Item
+                        key="All"
+                        text="All statuses"
+                    />
+                    <core:Item
+                        key="Open"
+                        text="Open"
+                    />
+                    <core:Item
+                        key="Confirmed"
+                        text="Confirmed"
+                    />
+                    <core:Item
+                        key="Cancelled"
+                        text="Cancelled"
+                    />
+                </Select>
+
+                <Select
+                    id="sortSelect"
+                    change=".onQueryChange"
+                >
+                    <core:Item
+                        key="travelNumber asc"
+                        text="Travel number A–Z"
+                    />
+                    <core:Item
+                        key="destination asc"
+                        text="Destination A–Z"
+                    />
+                    <core:Item
+                        key="totalPrice desc"
+                        text="Price: highest first"
+                    />
+                </Select>
+
+                <HBox
+                    alignItems="Center"
+                    class="sapUiTinyMarginBeginEnd"
+                >
+                    <Select
+                        id="priceOperatorSelect"
+                        change=".onQueryChange"
+                        class="sapUiTinyMarginEnd"
+                    >
+                        <core:Item
+                            key="GE"
+                            text="&gt;="
+                        />
+
+                        <core:Item
+                            key="GT"
+                            text="&gt;"
+                        />
+
+                        <core:Item
+                            key="EQ"
+                            text="="
+                        />
+
+                        <core:Item
+                            key="LT"
+                            text="&lt;"
+                        />
+                        <core:Item
+                            key="LE"
+                            text="&lt;="
+                        />
+                    </Select>
+
+                    <Input
+                        id="priceInput"
+                        type="Number"
+                        width="8rem"
+                        placeholder="0"
+                        liveChange=".onQueryChange"
+                        change=".onQueryChange"
+                    />
+                </HBox>
+
+                <ToolbarSpacer />
+
+                <Button
+                    text="Reset"
+                    press=".onReset"
+                />
+            </Toolbar>
+
+            <Text
+                text="{view>/loadedText}"
+                class="sapUiTinyMarginBottom"
+            />
+
+            <!-- Inhaltsbereich mit voller Breite -->
+            <VBox
+                id="contentStack"
+                width="100%"
+                class="sapUiSmallMarginTop"
+            >
+                <!-- Reisen-Tabelle -->
+                <Panel
+                    id="travelsPanel"
+                    headerText="Travels — select a row to log information"
+                    width="100%"
+                >
+                    <Table
+                        id="travelsTable"
+                        items="{
+                            path: '/Travels',
+                            parameters: {
+                                $select: 'ID,travelNumber,description,destination,status,startDate,endDate,totalPrice,currency',
+                                $expand: 'customer,agency',
+                                $orderby: 'travelNumber asc'
+                            }
+                        }"
+                        noDataText="No travels available"
+                        updateFinished=".onListUpdateFinished"
+                    >
+                        <columns>
+                            <Column id="travelColumn">
+                                <Text
+                                    id="travelHeader"
+                                    text="Travels"
+                                />
+                            </Column>
+                            <Column id="travelDestinationColumn">
+                                <Text
+                                    id="travelDestinationHeader"
+                                    text="Destination"
+                                />
+                            </Column>
+                            <Column id="travelStatusColumn">
+                                <Text
+                                    id="travelStatusHeader"
+                                    text="Status"
+                                />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem
+                                id="travelsRow"
+                                type="Active"
+                                press=".onSelectTravel"
+                            >
+                                <cells>
+                                    <VBox id="travelsInfoBox">
+                                        <Text
+                                            id="travelNumber"
+                                            text="{travelNumber}"
+                                        />
+                                        <Text
+                                            id="travelDescription"
+                                            text="{description}"
+                                        />
+                                    </VBox>
+                                    <Text
+                                        id="travelDestination"
+                                        text="{destination}"
+                                    />
+                                    <Text
+                                        id="travelStatus"
+                                        text="{status}"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <!-- Hinweis bei fehlender Auswahl -->
+                <Panel
+                    id="hintPanel"
+                    width="100%"
+                    visible="{view>/showHint}"
+                    class="sapUiSmallMarginTop"
+                >
+                    <Text
+                        id="hintText"
+                        text="Select a travel to view its details."
+                    />
+                </Panel>
+
+                <!-- Detailansicht zur ausgewählten Reise -->
+                <Panel
+                    id="travelDetailsPanel"
+                    headerText="Travel Details"
+                    width="100%"
+                    visible="{view>/hasSelection}"
+                    class="sapUiSmallMarginTop"
+                >
+                    <VBox
+                        class="sapUiSmallMarginBeginEnd sapUiSmallMarginTopBottom"
+                    >
+                        <!-- Section 1: Travels -->
+                        <Title
+                            text="Travels"
+                            titleStyle="H4"
+                            class="sapUiSmallMarginBottom"
+                        />
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Travel ID:"
+                                width="10rem"
+                                labelFor="travelIdText"
+                            />
+                            <Text
+                                id="travelIdText"
+                                text="{ID}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Travel Number:"
+                                width="10rem"
+                                labelFor="travelNumberText"
+                            />
+                            <Text
+                                id="travelNumberText"
+                                text="{travelNumber}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Description:"
+                                width="10rem"
+                                labelFor="descriptionText"
+                            />
+                            <Text
+                                id="descriptionText"
+                                text="{description}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Destination:"
+                                width="10rem"
+                                labelFor="destinationText"
+                            />
+                            <Text
+                                id="destinationText"
+                                text="{destination}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Start Date:"
+                                width="10rem"
+                                labelFor="startDateText"
+                            />
+                            <Text
+                                id="startDateText"
+                                text="{startDate}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="End Date:"
+                                width="10rem"
+                                labelFor="endDateText"
+                            />
+                            <Text
+                                id="endDateText"
+                                text="{endDate}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Total Price:"
+                                width="10rem"
+                                labelFor="totalPriceNumber"
+                            />
+                            <ObjectNumber
+                                id="totalPriceNumber"
+                                number="{totalPrice}"
+                                unit="{currency}"
+                                emphasized="false"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiMediumMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Status:"
+                                width="10rem"
+                                labelFor="statusText"
+                            />
+                            <Text
+                                id="statusText"
+                                text="{status}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <!-- Section 2: Customer -->
+                        <Title
+                            text="Customer"
+                            titleStyle="H4"
+                            class="sapUiSmallMarginBottom"
+                        />
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Customer ID:"
+                                width="10rem"
+                                labelFor="customerIdText"
+                            />
+                            <Text
+                                id="customerIdText"
+                                text="{customer_ID}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Customer Number:"
+                                width="10rem"
+                                labelFor="customerNumberText"
+                            />
+                            <Text
+                                id="customerNumberText"
+                                text="{customer/customerNo}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Name:"
+                                width="10rem"
+                                labelFor="customerNameText"
+                            />
+                            <Text
+                                id="customerNameText"
+                                text="{customer/name}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Email:"
+                                width="10rem"
+                                labelFor="customerEmailText"
+                            />
+                            <Text
+                                id="customerEmailText"
+                                text="{customer/email}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiMediumMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Country:"
+                                width="10rem"
+                                labelFor="customerCountryText"
+                            />
+                            <Text
+                                id="customerCountryText"
+                                text="{customer/country}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <!-- Section 3: Agency -->
+                        <Title
+                            text="Agency"
+                            titleStyle="H4"
+                            class="sapUiSmallMarginBottom"
+                        />
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Agency ID:"
+                                width="10rem"
+                                labelFor="agencyIdText"
+                            />
+                            <Text
+                                id="agencyIdText"
+                                text="{agency_ID}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Agency Number:"
+                                width="10rem"
+                                labelFor="agencyNumberText"
+                            />
+                            <Text
+                                id="agencyNumberText"
+                                text="{agency/agencyNo}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="Name:"
+                                width="10rem"
+                                labelFor="agencyNameText"
+                            />
+                            <Text
+                                id="agencyNameText"
+                                text="{agency/name}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox
+                            class="sapUiTinyMarginBottom"
+                            alignItems="Center"
+                        >
+                            <Label
+                                text="City:"
+                                width="10rem"
+                                labelFor="agencyCityText"
+                            />
+                            <Text
+                                id="agencyCityText"
+                                text="{agency/city}"
+                                wrapping="true"
+                            />
+                        </HBox>
+
+                        <HBox alignItems="Center">
+                            <Label
+                                text="Phone:"
+                                width="10rem"
+                                labelFor="agencyPhoneText"
+                            />
+                            <Text
+                                id="agencyPhoneText"
+                                text="{agency/phone}"
+                                wrapping="true"
+                            />
+                        </HBox>
+                    </VBox>
+                </Panel>
+            </VBox>
+        </VBox>
+    </Page>
+</mvc:View>
