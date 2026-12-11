@@ -1,0 +1,14 @@
+<mvc:View
+    controllerName="lesson10odataservicelocalbackend.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <List items="{/Travels}">
+            <StandardListItem title="{destination}" />
+        </List>
+    </Page>
+</mvc:View>
