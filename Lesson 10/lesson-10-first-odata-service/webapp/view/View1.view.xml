@@ -107,7 +107,6 @@
                         type="Number"
                         width="8rem"
                         placeholder="0"
-                        liveChange=".onQueryChange"
                         change=".onQueryChange"
                     />
                 </HBox>
