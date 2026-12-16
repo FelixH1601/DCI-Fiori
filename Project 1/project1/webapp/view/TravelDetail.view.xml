@@ -199,6 +199,114 @@
                     </form:SimpleForm>
                 </content>
             </Panel>
+            <Panel
+                id="bookingsPanel"
+                class="sapUiSmallMarginTop"
+            >
+                <Table
+                    id="bookingTable"
+                    items="{bookings}"
+                >
+                    <columns>
+                        <Column id="bookingNumberColumn">
+                            <Text
+                                id="bookingNumberHeader"
+                                text="Booking Number"
+                            />
+                        </Column>
+                        <Column id="passengerColumn">
+                            <Text
+                                id="passengerHeader"
+                                text="Passenger"
+                            />
+                        </Column>
+                        <Column id="serviceTypeColumn">
+                            <Text
+                                id="serviceTypeHeader"
+                                text="Service Type"
+                            />
+                        </Column>
+                        <Column id="providerColumn">
+                            <Text
+                                id="providerHeader"
+                                text="Provider"
+                            />
+                        </Column>
+                        <Column id="priceColumn">
+                            <Text
+                                id="priceHeader"
+                                text="Price"
+                            />
+                        </Column>
+                        <Column id="statusColumn">
+                            <Text
+                                id="statusHeader"
+                                text="Status"
+                            />
+                        </Column>
+                        <Column
+                            id="bookingActionsCol"
+                            width="7rem"
+                            hAlign="End"
+                        >
+                            <Text
+                                id="bookingActionsColText"
+                                text="Actions"
+                            />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="bookingsRow">
+                            <cells>
+                                <Text
+                                    id="bookingNumber"
+                                    text="{bookingNo}"
+                                />
+                                <Text
+                                    id="passenger"
+                                    text="{passenger}"
+                                />
+                                <Text
+                                    id="serviceType"
+                                    text="{serviceType}"
+                                />
+                                <Text
+                                    id="provider"
+                                    text="{provider}"
+                                />
+                                <Text
+                                    id="price"
+                                    text="{amount} {currency}"
+                                />
+                                <Text
+                                    id="statusBooking"
+                                    text="{status}"
+                                />
+                                <HBox
+                                    id="bookingActionsBox"
+                                    justifyContent="End"
+                                >
+                                    <Button
+                                        id="editBookingButton"
+                                        icon="sap-icon://edit"
+                                        tooltip="Edit booking"
+                                        type="Transparent"
+                                        press=".onEditBooking"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <Button
+                                        id="deleteBookingButton"
+                                        icon="sap-icon://delete"
+                                        tooltip="Delete booking"
+                                        type="Transparent"
+                                        press=".onDeleteBooking"
+                                    />
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
         </VBox>
     </Page>
 </mvc:View>

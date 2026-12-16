@@ -48,7 +48,7 @@ sap.ui.define(
         this.getView().bindElement({
           path: "/Travels(" + sId + ")",
           parameters: {
-            $expand: "customer,agency",
+            $expand: "customer,agency,bookings",
           },
           events: {
             dataReceived: this._onDataReceived.bind(this),
