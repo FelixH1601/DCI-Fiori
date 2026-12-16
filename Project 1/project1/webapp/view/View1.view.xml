@@ -1,0 +1,163 @@
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <VBox id="vBox">
+            <Toolbar class="sapUiTinyMarginBottom">
+                <SearchField
+                    id="destinationSearch"
+                    width="16rem"
+                    placeholder="Destination (press Enter)"
+                    search=".onQueryChange"
+                />
+
+                <Select
+                    id="statusSelect"
+                    change=".onQueryChange"
+                >
+                    <core:Item
+                        key="All"
+                        text="All statuses"
+                    />
+                    <core:Item
+                        key="Open"
+                        text="Open"
+                    />
+                    <core:Item
+                        key="Confirmed"
+                        text="Confirmed"
+                    />
+                    <core:Item
+                        key="Cancelled"
+                        text="Cancelled"
+                    />
+                </Select>
+
+                <Select
+                    id="sortSelect"
+                    change=".onQueryChange"
+                >
+                    <core:Item
+                        key="travelNumber asc"
+                        text="Travel number A–Z"
+                    />
+                    <core:Item
+                        key="destination asc"
+                        text="Destination A–Z"
+                    />
+                    <core:Item
+                        key="totalPrice desc"
+                        text="Price: highest first"
+                    />
+                </Select>
+
+                <HBox
+                    alignItems="Center"
+                    class="sapUiTinyMarginBeginEnd"
+                >
+                    <Select
+                        id="priceOperatorSelect"
+                        change=".onQueryChange"
+                        class="sapUiTinyMarginEnd"
+                    >
+                        <core:Item
+                            key="GE"
+                            text="&gt;="
+                        />
+
+                        <core:Item
+                            key="GT"
+                            text="&gt;"
+                        />
+
+                        <core:Item
+                            key="EQ"
+                            text="="
+                        />
+
+                        <core:Item
+                            key="LT"
+                            text="&lt;"
+                        />
+                        <core:Item
+                            key="LE"
+                            text="&lt;="
+                        />
+                    </Select>
+
+                    <Input
+                        id="priceInput"
+                        type="Number"
+                        width="8rem"
+                        placeholder="0"
+                        change=".onQueryChange"
+                    />
+                </HBox>
+
+                <ToolbarSpacer />
+
+                <Button
+                    text="Reset"
+                    press=".onReset"
+                />
+            </Toolbar>
+
+            <Panel
+                id="panel"
+                headerText="{i18n>panelHeader}"
+                class="sapUiSmallMarginTop"
+            >
+                <content>
+                    <Table
+                        id="travelsOverviewTable"
+                        items="{
+                            path: '/Travels',
+                            parameters: {
+                                $select: 'ID,travelNumber,description,destination,status,startDate,endDate,totalPrice,currency',
+                                $expand: 'customer,agency',
+                                $orderby: 'travelNumber asc'
+                            }
+                        }"
+                        noDataText="No travels available"
+                        updateFinished=".onListUpdateFinished"
+                    >
+                        <columns>
+                            <Column id="travelColumn">
+                                <Text
+                                    id="travelHeader"
+                                    text="Travels"
+                                />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem
+                                id="travelsRow"
+                                type="Active"
+                                press=".onSelectTravel"
+                            >
+                                <cells>
+                                    <VBox id="travelsInfoBox">
+                                        <Text
+                                            id="travelNumber"
+                                            text="{travelNumber}"
+                                        />
+                                        <Text
+                                            id="travelDescription"
+                                            text="{description}"
+                                        />
+                                    </VBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+        </VBox>
+    </Page>
+</mvc:View>
