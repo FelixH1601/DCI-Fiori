@@ -1,6 +1,11 @@
 sap.ui.define(
-  ["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel"],
-  (Controller, JSONModel) => {
+  [
+    "sap/ui/core/mvc/Controller",
+    "sap/ui/model/json/JSONModel",
+    "sap/m/MessageBox",
+    "sap/m/MessageToast",
+  ],
+  (Controller, JSONModel, MessageBox, MessageToast) => {
     "use strict";
 
     return Controller.extend("project1.controller.TravelDetail", {
@@ -90,6 +95,50 @@ sap.ui.define(
 
       onNavBack: function () {
         this.getOwnerComponent().getRouter().navTo("TravelList", {}, true);
+      },
+
+      onConfirmTravel: async function () {
+        const oContext = this.getView().getBindingContext();
+        if (!oContext) {
+          return;
+        }
+
+        try {
+          await oContext.setProperty("status", "Confirmed", "$direct", false);
+          MessageToast.show("Travel confirmed");
+        } catch (oError) {
+          MessageBox.error(oError.message);
+        }
+      },
+
+      onDeleteTravel: function () {
+        const oContext = this.getView().getBindingContext();
+        if (!oContext) {
+          return;
+        }
+
+        const sTravelNumber = oContext.getProperty("travelNumber") || "";
+        const sDestination = oContext.getProperty("destination") || "";
+
+        MessageBox.confirm(
+          `Are u sure you want to delete Travel ${sTravelNumber} to ${sDestination}`,
+          {
+            onClose: async (sAction) => {
+              if (sAction !== MessageBox.Action.OK) {
+                return;
+              }
+
+              try {
+                await oContext.delete("$direct");
+                this.getView().getModel().refresh();
+                MessageToast.show("Travel deleted");
+                this.getOwnerComponent().getRouter().navTo("TravelList");
+              } catch (oError) {
+                MessageBox.error(oError.message);
+              }
+            },
+          },
+        );
       },
     });
   },

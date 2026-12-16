@@ -11,6 +11,24 @@
         showNavButton="true"
         navButtonPress=".onNavBack"
     >
+        <headerContent>
+            <Button
+                id="confirmTravelButton"
+                text="Confirm"
+                type="Accept"
+                icon="sap-icon://accept"
+                press=".onConfirmTravel"
+                visible="{= ${view>/loadedWithData} &amp;&amp; ${path: 'status', targetType: 'any'} === 'Open' }"
+            />
+            <Button
+                id="deleteTravelButton"
+                text="Delete"
+                type="Reject"
+                icon="sap-icon://delete"
+                press=".onDeleteTravel"
+                visible="{view>/loadedWithData}"
+            />
+        </headerContent>
         <VBox id="detailVBox">
             <Panel
                 id="detailPanel"

@@ -55,7 +55,7 @@
                         labelFor="startDateDatePicker"
                     />
                     <DatePicker
-                        id="startDateDatePicker"
+                        id="startDatePicker"
                         value="{form>/startDate}"
                         valueFormat="yyyy-MM-dd"
                     />
@@ -66,7 +66,7 @@
                         labelFor="endDateDatePicker"
                     />
                     <DatePicker
-                        id="endDateDatePicker"
+                        id="endDatePicker"
                         value="{form>/endDate}"
                         valueFormat="yyyy-MM-dd"
                     />

@@ -22,6 +22,18 @@ sap.ui.define(
           status: "Open",
         });
         this.getView().setModel(oForm, "form");
+        const oRouter = this.getOwnerComponent().getRouter();
+        oRouter
+          .getRoute("TravelList")
+          .attachPatternMatched(this._onRouteMatched, this);
+      },
+
+      _onRouteMatched: function () {
+        const oTable = this.byId("travelsOverviewTable");
+        const oBinding = oTable && oTable.getBinding("items");
+        if (oBinding) {
+          oBinding.refresh();
+        }
       },
 
       onQueryChange: function () {
@@ -168,6 +180,12 @@ sap.ui.define(
 
       onSaveTravel: async function () {
         const oForm = this.getView().getModel("form");
+        const oFormData = oForm.getData();
+
+        if (!this._validateCreateForm(oFormData)) {
+          MessageBox.error("Please check the highlighted fields.");
+          return;
+        }
 
         const sTravelNumber = (oForm.getProperty("/travelNumber") || "").trim();
         const sDescription = (oForm.getProperty("/description") || "").trim();
@@ -249,6 +267,99 @@ sap.ui.define(
         return this._pCreateDialog.then((oDialog) => {
           oDialog.setBusy(bBusy);
         });
+      },
+
+      _validateCreateForm: function (oFormData) {
+        let bIsValid = true;
+
+        const setFieldState = (sControlId, bFieldValid, sErrorText) => {
+          const oControl = this.byId(sControlId);
+          if (!oControl) {
+            return;
+          }
+          if (bFieldValid) {
+            oControl.setValueState("None");
+            oControl.setValueStateText("");
+          } else {
+            oControl.setValueState("Error");
+            oControl.setValueStateText(sErrorText);
+            bIsValid = false;
+          }
+        };
+
+        const sTravelNumber = (oFormData.travelNumber || "").trim();
+        const sDescription = (oFormData.description || "").trim();
+        const sDestination = (oFormData.destination || "").trim();
+
+        setFieldState(
+          "travelNumberInput",
+          Boolean(sTravelNumber),
+          "Travel number is required.",
+        );
+        setFieldState(
+          "descriptionInput",
+          Boolean(sDescription),
+          "Description is required.",
+        );
+        setFieldState(
+          "destinationInput",
+          Boolean(sDestination),
+          "Destination is required.",
+        );
+
+        const sIsoDateRegex = /^\d{4}-\d{2}-\d{2}$/;
+        const oStartDatePicker = this.byId("startDatePicker");
+        const oEndDatePicker = this.byId("endDatePicker");
+
+        const sStartDate = (oFormData.startDate || "").trim();
+        const sEndDate = (oFormData.endDate || "").trim();
+
+        const bStartFormatOk =
+          sIsoDateRegex.test(sStartDate) &&
+          (!oStartDatePicker ||
+            typeof oStartDatePicker.isValid !== "function" ||
+            oStartDatePicker.isValid());
+        const bEndFormatOk =
+          sIsoDateRegex.test(sEndDate) &&
+          (!oEndDatePicker ||
+            typeof oEndDatePicker.isValid !== "function" ||
+            oEndDatePicker.isValid());
+
+        setFieldState(
+          "startDatePicker",
+          bStartFormatOk,
+          "Enter a valid start date (yyyy-MM-dd).",
+        );
+        setFieldState(
+          "endDatePicker",
+          bEndFormatOk,
+          "Enter a valid end date (yyyy-MM-dd).",
+        );
+
+        if (bStartFormatOk && bEndFormatOk && sEndDate < sStartDate) {
+          setFieldState(
+            "endDatePicker",
+            false,
+            "End date cannot be earlier than start date.",
+          );
+        }
+
+        const rawPrice = oFormData.totalPrice;
+        const sPriceStr =
+          rawPrice === null || rawPrice === undefined
+            ? ""
+            : String(rawPrice).trim();
+        const nPrice = Number(sPriceStr);
+        const bPriceValid =
+          sPriceStr !== "" && Number.isFinite(nPrice) && nPrice >= 0;
+
+        setFieldState(
+          "totalPriceInput",
+          bPriceValid,
+          "Enter a valid price greater than or equal to 0.",
+        );
+
+        return bIsValid;
       },
     });
   },
