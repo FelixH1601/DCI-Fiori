@@ -94,17 +94,17 @@
       },
       "routes": [
         {
-          "name": "RouteView1",
+          "name": "TravelList",
           "pattern": ":?query:",
           "target": [
-            "TargetView1"
+            "TravelList"
           ]
         }
       ],
       "targets": {
-        "TargetView1": {
-          "id": "View1",
-          "name": "View1"
+        "TravelList": {
+          "id": "TravelList",
+          "name": "TravelList"
         }
       }
     },

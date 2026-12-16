@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="project1.controller.View1"
+    controllerName="project1.controller.TravelList"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
@@ -134,6 +134,12 @@
                                     text="Travels"
                                 />
                             </Column>
+                            <Column id="travelDestinationColumn">
+                                <Text
+                                    id="travelDestinationHeader"
+                                    text="Destination"
+                                />
+                            </Column>
                         </columns>
                         <items>
                             <ColumnListItem
@@ -152,6 +158,10 @@
                                             text="{description}"
                                         />
                                     </VBox>
+                                    <Text
+                                        id="travelDestination"
+                                        text="{destination}"
+                                    />
                                 </cells>
                             </ColumnListItem>
                         </items>
