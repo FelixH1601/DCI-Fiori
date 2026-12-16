@@ -5,7 +5,7 @@
     xmlns:core="sap.ui.core"
 >
     <Page
-        id="page"
+        id="travelListPage"
         title="{i18n>title}"
     >
         <VBox id="vBox">

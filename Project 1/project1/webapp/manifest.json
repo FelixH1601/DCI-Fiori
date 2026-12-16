@@ -95,9 +95,16 @@
       "routes": [
         {
           "name": "TravelList",
-          "pattern": ":?query:",
+          "pattern": "",
           "target": [
             "TravelList"
+          ]
+        },
+        {
+          "name": "TravelDetail",
+          "pattern": "travels/{travelId}",
+          "target": [
+            "TravelDetail"
           ]
         }
       ],
@@ -105,6 +112,10 @@
         "TravelList": {
           "id": "TravelList",
           "name": "TravelList"
+        },
+        "TravelDetail": {
+          "id": "TravelDetail",
+          "name": "TravelDetail"
         }
       }
     },

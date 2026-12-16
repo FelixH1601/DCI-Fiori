@@ -63,5 +63,13 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], (Controller) => {
         $orderby: sOrderBy,
       });
     },
+
+    onSelectTravel: function (oEvent) {
+      const oContext = oEvent.getSource().getBindingContext();
+      const sId = oContext.getProperty("ID");
+      this.getOwnerComponent().getRouter().navTo("TravelDetail", {
+        travelId: sId,
+      });
+    },
   });
 });
