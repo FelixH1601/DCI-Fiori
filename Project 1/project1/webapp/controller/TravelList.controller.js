@@ -123,7 +123,7 @@ sap.ui.define(
 
       onCloseCreateDialog: function () {
         this._resetCreateForm();
-
+        this._clearCreateValidationStates();
         if (this._pCreateDialog) {
           this._pCreateDialog.then((oDialog) => oDialog.close());
         }
@@ -360,6 +360,25 @@ sap.ui.define(
         );
 
         return bIsValid;
+      },
+
+      _clearCreateValidationStates: function () {
+        const aFieldIds = [
+          "travelNumberInput",
+          "descriptionInput",
+          "destinationInput",
+          "startDatePicker",
+          "endDatePicker",
+          "totalPriceInput",
+        ];
+
+        aFieldIds.forEach((sId) => {
+          const oControl = this.byId(sId);
+          if (oControl) {
+            oControl.setValueState("None");
+            oControl.setValueStateText("");
+          }
+        });
       },
     });
   },

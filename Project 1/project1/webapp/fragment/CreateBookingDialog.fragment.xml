@@ -1,0 +1,126 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="createBookingDialog"
+        title="New Booking"
+        contentWidth="32rem"
+    >
+        <content>
+            <HBox
+                id="createBookingHbox"
+                justifyContent="Center"
+                width="100%"
+                class="sapUiSmallMarginTopBottom"
+            >
+                <VBox
+                    id="createBookingVbox"
+                    width="90%"
+                >
+                    <Label
+                        id="bookingNoLabelCreate"
+                        text="Booking Number"
+                        labelFor="bookingNoInput"
+                    />
+                    <Input
+                        id="bookingNoInput"
+                        value="{bookingForm>/bookingNo}"
+                        maxLength="15"
+                    />
+
+                    <Label
+                        id="passengerLabelCreate"
+                        text="Passenger"
+                        labelFor="passengerInput"
+                    />
+                    <Input
+                        id="passengerInput"
+                        value="{bookingForm>/passenger}"
+                    />
+
+                    <Label
+                        id="serviceTypeLabelCreate"
+                        text="Service Type"
+                        labelFor="serviceTypeInput"
+                    />
+                    <Input
+                        id="serviceTypeInput"
+                        value="{bookingForm>/serviceType}"
+                    />
+
+                    <Label
+                        id="providerLabelCreate"
+                        text="Provider"
+                        labelFor="providerInput"
+                    />
+                    <Input
+                        id="providerInput"
+                        value="{bookingForm>/provider}"
+                    />
+
+                    <Label
+                        id="amountLabelCreate"
+                        text="Amount"
+                        labelFor="amountInput"
+                    />
+                    <Input
+                        id="amountInput"
+                        value="{bookingForm>/amount}"
+                        type="Number"
+                    />
+
+                    <Label
+                        id="bookingCurrencyLabelCreate"
+                        text="Currency"
+                        labelFor="bookingCurrencyInput"
+                    />
+                    <Input
+                        id="bookingCurrencyInput"
+                        value="{bookingForm>/currency}"
+                        editable="false"
+                    />
+
+                    <Label
+                        id="bookingStatusLabelCreate"
+                        text="Status"
+                        labelFor="bookingStatusSelect"
+                    />
+                    <Select
+                        id="bookingStatusSelect"
+                        selectedKey="{bookingForm>/status}"
+                        enabled="{bookingForm>/statusEditable}"
+                    >
+                        <items>
+                            <core:Item
+                                id="statusReservedItem"
+                                key="Reserved"
+                                text="Reserved"
+                            />
+                            <core:Item
+                                id="statusCancelledItem"
+                                key="Cancelled"
+                                text="Cancelled"
+                            />
+                        </items>
+                    </Select>
+                </VBox>
+            </HBox>
+        </content>
+        <beginButton>
+            <Button
+                id="saveBookingButton"
+                text="Save"
+                type="Emphasized"
+                press=".onSaveBooking"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                id="closeBookingDialogButton"
+                text="Cancel"
+                press=".onCloseCreateBookingDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

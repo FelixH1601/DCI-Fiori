@@ -202,7 +202,24 @@
             <Panel
                 id="bookingsPanel"
                 class="sapUiSmallMarginTop"
+                visible="{view>/loadedWithData}"
             >
+                <headerToolbar>
+                    <Toolbar id="bookingsToolbar">
+                        <Title
+                            id="bookingsTitle"
+                            text="Bookings"
+                        />
+                        <ToolbarSpacer id="bookingsToolbarSpacer" />
+                        <Button
+                            id="addBookingButton"
+                            text="New Booking"
+                            type="Emphasized"
+                            icon="sap-icon://add"
+                            press=".onOpenCreateBookingDialog"
+                        />
+                    </Toolbar>
+                </headerToolbar>
                 <Table
                     id="bookingTable"
                     items="{bookings}"
