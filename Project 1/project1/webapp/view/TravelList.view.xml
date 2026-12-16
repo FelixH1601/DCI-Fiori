@@ -9,7 +9,7 @@
         title="{i18n>title}"
     >
         <VBox id="vBox">
-            <Toolbar class="sapUiTinyMarginBottom">
+            <Toolbar>
                 <SearchField
                     id="destinationSearch"
                     width="16rem"
@@ -54,6 +54,10 @@
                     <core:Item
                         key="totalPrice desc"
                         text="Price: highest first"
+                    />
+                    <core:Item
+                        key="status desc"
+                        text="Status"
                     />
                 </Select>
 
@@ -125,13 +129,12 @@
                             }
                         }"
                         noDataText="No travels available"
-                        updateFinished=".onListUpdateFinished"
                     >
                         <columns>
-                            <Column id="travelColumn">
+                            <Column id="travelNumberColumn">
                                 <Text
-                                    id="travelHeader"
-                                    text="Travels"
+                                    id="travelNumberHeader"
+                                    text="Travel Number"
                                 />
                             </Column>
                             <Column id="travelDestinationColumn">
@@ -140,27 +143,52 @@
                                     text="Destination"
                                 />
                             </Column>
+                            <Column id="travelPeriodColumn">
+                                <Text
+                                    id="travelPeriodHeader"
+                                    text="Period"
+                                />
+                            </Column>
+                            <Column id="travelPriceColumn">
+                                <Text
+                                    id="travelPriceHeader"
+                                    text="Price"
+                                />
+                            </Column>
+                            <Column id="travelStatusColumn">
+                                <Text
+                                    id="travelStatusHeader"
+                                    text="Status"
+                                />
+                            </Column>
                         </columns>
                         <items>
                             <ColumnListItem
                                 id="travelsRow"
-                                type="Active"
+                                type="Navigation"
                                 press=".onSelectTravel"
                             >
                                 <cells>
-                                    <VBox id="travelsInfoBox">
-                                        <Text
-                                            id="travelNumber"
-                                            text="{travelNumber}"
-                                        />
-                                        <Text
-                                            id="travelDescription"
-                                            text="{description}"
-                                        />
-                                    </VBox>
+                                    <Text
+                                        id="travelNumber"
+                                        text="{travelNumber}"
+                                    />
                                     <Text
                                         id="travelDestination"
                                         text="{destination}"
+                                    />
+                                    <Text
+                                        id="travelPeriod"
+                                        text="{startDate} - {endDate}"
+                                    />
+                                    <Text
+                                        id="travelPrice"
+                                        text="{totalPrice} {currency}"
+                                    />
+                                    <ObjectStatus
+                                        id="status"
+                                        text="{status}"
+                                        state="{= ${status} === 'Confirmed' ? 'Success' : (${status} === 'Cancelled' ? 'Error' : 'Warning') }"
                                     />
                                 </cells>
                             </ColumnListItem>

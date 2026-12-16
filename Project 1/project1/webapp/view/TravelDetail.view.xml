@@ -2,12 +2,185 @@
     controllerName="project1.controller.TravelDetail"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
     xmlns:core="sap.ui.core"
 >
     <Page
         id="travelDetailPage"
-        title="{i18n>title}"
+        title="{= ${view>/errorText} ? ${view>/errorText} : (${travelNumber} + ' to ' + ${destination}) }"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
     >
-        <Text text="{destination}" />
+        <VBox id="detailVBox">
+            <Panel
+                id="detailPanel"
+                class="sapUiSmallMarginTop"
+                visible="{view>/loadedWithData}"
+            >
+                <content>
+                    <form:SimpleForm
+                        id="travelDetailForm"
+                        layout="ResponsiveGridLayout"
+                        editable="false"
+                    >
+                        <form:content>
+                            <Title
+                                id="travelDetailTitle"
+                                text="Travel Details:"
+                            />
+                            <Label
+                                id="travelNumberLabel"
+                                text="Travel Number"
+                            />
+                            <Text
+                                id="travelNumberText"
+                                text="{travelNumber}"
+                            />
+                            <Label
+                                id="travelDescriptionLabel"
+                                text="Description"
+                            />
+                            <Text
+                                id="travelDescriptionText"
+                                text="{description}"
+                            />
+                            <Label
+                                id="destinationLabel"
+                                text="Destination"
+                            />
+                            <Text
+                                id="destinationText"
+                                text="{destination}"
+                            />
+
+                            <Label
+                                id="startDateLabel"
+                                text="Start Date"
+                            />
+                            <Text
+                                id="startDateText"
+                                text="{startDate}"
+                            />
+
+                            <Label
+                                id="endDateLabel"
+                                text="End Date"
+                            />
+                            <Text
+                                id="endDateText"
+                                text="{endDate}"
+                            />
+
+                            <Label
+                                id="totalPriceLabel"
+                                text="Total Price"
+                            />
+                            <Text
+                                id="totalPriceText"
+                                text="{totalPrice} {currency}"
+                            />
+
+                            <Label
+                                id="statusLabel"
+                                text="Status"
+                            />
+                            <ObjectStatus
+                                id="statusObjectStatus"
+                                text="{status}"
+                                state="{= ${status} === 'Confirmed' ? 'Success' : (${status} === 'Cancelled' ? 'Error' : 'Warning') }"
+                            />
+                        </form:content>
+                    </form:SimpleForm>
+                    <form:SimpleForm
+                        id="customerDetailForm"
+                        layout="ResponsiveGridLayout"
+                        editable="false"
+                    >
+                        <form:content>
+                            <Title
+                                id="customerDetailTitle"
+                                text="Customer Details:"
+                            />
+                            <Label
+                                id="customerNumberLabel"
+                                text="Customer Number"
+                            />
+                            <Text
+                                id="customerNumberText"
+                                text="{customer/customerNo}"
+                            />
+                            <Label
+                                id="customerNameLabel"
+                                text="Name"
+                            />
+                            <Text
+                                id="customerNameText"
+                                text="{customer/name}"
+                            />
+                            <Label
+                                id="customerEmailLabel"
+                                text="Email"
+                            />
+                            <Text
+                                id="customerEmailText"
+                                text="{customer/email}"
+                            />
+                            <Label
+                                id="customerCountryLabel"
+                                text="Country"
+                            />
+                            <Text
+                                id="customerCountryText"
+                                text="{customer/country}"
+                            />
+                        </form:content>
+                    </form:SimpleForm>
+                    <form:SimpleForm
+                        id="agencyDetailForm"
+                        layout="ResponsiveGridLayout"
+                        editable="false"
+                    >
+                        <form:content>
+                            <Title
+                                id="agencyDetailTitle"
+                                text="Agency Details:"
+                            />
+                            <Label
+                                id="agencyNumberLabel"
+                                text="Agency Number"
+                            />
+                            <Text
+                                id="agencyNumberText"
+                                text="{agency/agencyNo}"
+                            />
+                            <Label
+                                id="agencyNameLabel"
+                                text="Name"
+                            />
+                            <Text
+                                id="agencyNameText"
+                                text="{agency/name}"
+                            />
+                            <Label
+                                id="agencyCityLabel"
+                                text="City"
+                            />
+                            <Text
+                                id="agencyCityText"
+                                text="{agency/city}"
+                            />
+                            <Label
+                                id="agencyPhoneLabel"
+                                text="Phone"
+                            />
+                            <Text
+                                id="agencyPhoneText"
+                                text="{agency/phone}"
+                            />
+                        </form:content>
+                    </form:SimpleForm>
+                </content>
+            </Panel>
+        </VBox>
     </Page>
 </mvc:View>

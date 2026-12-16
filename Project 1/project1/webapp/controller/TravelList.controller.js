@@ -33,12 +33,10 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], (Controller) => {
       }
 
       if (sDestination) {
-        // OData string literals escape an apostrophe by doubling it.
         const sSafeDestination = sDestination.replaceAll("'", "''");
         aFilters.push("contains(destination,'" + sSafeDestination + "')");
       }
 
-      // 0 if empty
       const fPrice = sRawPrice === "" ? 0 : Number(sRawPrice);
       const fSafePrice = Number.isFinite(fPrice) ? fPrice : 0;
 
@@ -56,8 +54,6 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], (Controller) => {
         "items",
       );
 
-      // Changing OData V4 binding parameters triggers a fresh read.
-      // undefined REMOVES the $filter when all filters are cleared.
       oTableBinding.changeParameters({
         $filter: aFilters.length ? aFilters.join(" and ") : undefined,
         $orderby: sOrderBy,
