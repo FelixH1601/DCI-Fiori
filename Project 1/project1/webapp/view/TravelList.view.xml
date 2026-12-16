@@ -104,11 +104,16 @@
                     />
                 </HBox>
 
-                <ToolbarSpacer />
-
                 <Button
                     text="Reset"
                     press=".onReset"
+                />
+                <ToolbarSpacer />
+                <Button
+                    id="createTravelButton"
+                    text="+ Create Travel"
+                    type="Emphasized"
+                    press=".onOpenCreateDialog"
                 />
             </Toolbar>
 

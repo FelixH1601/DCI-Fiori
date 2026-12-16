@@ -1,0 +1,125 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="createTravelDialog"
+        title="Create Travel"
+        contentWidth="32rem"
+    >
+        <content>
+            <HBox
+                id="createTravelHbox"
+                justifyContent="Center"
+                width="100%"
+                class="sapUiSmallMarginTopBottom"
+            >
+                <VBox
+                    id="createTravelVbox"
+                    width="90%"
+                >
+                    <Label
+                        id="travelNumberLabelCreate"
+                        text="Travel Number"
+                        labelFor="travelNumberInput"
+                    />
+                    <Input
+                        id="travelNumberInput"
+                        value="{form>/travelNumber}"
+                        maxLength="15"
+                    />
+
+                    <Label
+                        id="descriptionLabelCreate"
+                        text="Description"
+                        labelFor="descriptionInput"
+                    />
+                    <Input
+                        id="descriptionInput"
+                        value="{form>/description}"
+                    />
+
+                    <Label
+                        id="destinationLabelCreate"
+                        text="Destination"
+                        labelFor="destinationInput"
+                    />
+                    <Input
+                        id="destinationInput"
+                        value="{form>/destination}"
+                    />
+
+                    <Label
+                        id="startDateLabelCreate"
+                        text="Start Date"
+                        labelFor="startDateDatePicker"
+                    />
+                    <DatePicker
+                        id="startDateDatePicker"
+                        value="{form>/startDate}"
+                        valueFormat="yyyy-MM-dd"
+                    />
+
+                    <Label
+                        id="endDateLabelCreate"
+                        text="End Date"
+                        labelFor="endDateDatePicker"
+                    />
+                    <DatePicker
+                        id="endDateDatePicker"
+                        value="{form>/endDate}"
+                        valueFormat="yyyy-MM-dd"
+                    />
+
+                    <Label
+                        id="totalPriceLabelCreate"
+                        text="Total Price"
+                        labelFor="totalPriceInput"
+                    />
+                    <Input
+                        id="totalPriceInput"
+                        value="{form>/totalPrice}"
+                        type="Number"
+                    />
+
+                    <Label
+                        id="currencyLabelCreate"
+                        text="Currency"
+                        labelFor="currencyInput"
+                    />
+                    <Input
+                        id="currencyInput"
+                        value="{form>/currency}"
+                        editable="false"
+                    />
+
+                    <Label
+                        id="statusLabelCreate"
+                        text="Status"
+                        labelFor="statusInput"
+                    />
+                    <Input
+                        id="statusInput"
+                        value="{form>/status}"
+                        editable="false"
+                    />
+                </VBox>
+            </HBox>
+        </content>
+        <beginButton>
+            <Button
+                id="saveTravel"
+                text="Save"
+                type="Emphasized"
+                press=".onSaveTravel"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                id="closeCreateDialogButton"
+                text="Cancel"
+                press=".onCloseCreateDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
